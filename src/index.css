@@ -1,0 +1,437 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap');
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --max-width: 800px;
+
+  /* Dark space background behind the note */
+  --bg-color: #1c1d24;
+
+  /* Sticky Note Yellow */
+  --note-bg: #f1e000;
+  --text-primary: #2e2f3c;
+  /* Dark ink color */
+  --text-secondary: #4c4e67;
+  /* Faded ink */
+  --text-tertiary: #6a6c8a;
+
+  --border-color: rgba(0, 0, 0, 0.1);
+  /* Subtle dark lines inside the note */
+  --tag-bg: rgba(0, 0, 0, 0.05);
+  --bg-subtle: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme='dark'] {
+  --note-bg: #2a2b36;
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0b0;
+  --text-tertiary: #707080;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --tag-bg: rgba(255, 255, 255, 0.05);
+  --bg-subtle: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme='dark'] .theme-invert {
+  filter: invert(1);
+}
+
+/* Note Colors (Matched to user preference) */
+.note-mint {
+  --note-bg: #f0fff0;
+}
+
+.note-brightyellow {
+  --note-bg: #FFFF5C;
+}
+
+.note-skyblue {
+  --note-bg: #4FC3F7;
+}
+
+.note-gray {
+  --note-bg: #B0BEC5;
+}
+
+.note-white {
+  --note-bg: #ffffff;
+}
+
+[data-theme='dark'] .note-mint {
+  --note-bg: #2d3b2d;
+}
+
+[data-theme='dark'] .note-brightyellow {
+  --note-bg: #8c8c12;
+}
+
+[data-theme='dark'] .note-skyblue {
+  --note-bg: #0277BD;
+}
+
+[data-theme='dark'] .note-gray {
+  --note-bg: #455A64;
+}
+
+[data-theme='dark'] .note-white {
+  --note-bg: #2a2b36;
+}
+
+.bg-mint {
+  background-color: #f0fff0 !important;
+}
+
+.bg-brightyellow {
+  background-color: #FFFF5C !important;
+}
+
+.bg-skyblue {
+  background-color: #4FC3F7 !important;
+}
+
+.bg-gray {
+  background-color: #B0BEC5 !important;
+}
+
+.bg-white {
+  background-color: #ffffff !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-inter);
+  /* slight off-white color for notebook paper feel */
+  background-color: #fdfcf8;
+  color: var(--text-primary);
+
+  /* CSS-generated graph paper background lines */
+  background-image:
+    linear-gradient(rgba(180, 160, 160, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 160, 160, 0.2) 1px, transparent 1px),
+    /* A faint vertical red line to act like the margin of a notebook page */
+    linear-gradient(90deg, rgba(255, 100, 100, 0.3) 2px, transparent 2px);
+
+  /* The size of the graph squares */
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  /* Positioning the red margin line a bit from the left edge */
+  background-position: center top, center top, 40px top;
+
+  /* Add padding so the note isn't glued to the edges of the screen */
+  padding: 2rem 1rem;
+
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme='dark'] body {
+  /* In dark mode, make the graph paper darker */
+  background-color: #0f0f0f;
+  background-image:
+    linear-gradient(rgba(80, 80, 80, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 80, 80, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 50, 50, 0.3) 2px, transparent 2px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+/* =========================================
+   STICKY NOTE STYLING (Replacing container)
+   ========================================= */
+.container {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: calc(100vh - 4rem);
+
+  /* Yellow Paper Background */
+  background: var(--note-bg);
+  color: var(--text-primary);
+
+  /* Apply the CodePen rounded style */
+  border-radius: 5px 60px 5px 5px;
+
+  /* Shadow for the note itself */
+  box-shadow: 0px 5px 25px 5px rgba(0, 0, 0, 0.2);
+
+  overflow: hidden;
+  /* Keep content inside the rounded corners */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* The folding corner flap modeled from the user CodePen */
+.container:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-width: 25px;
+  /* Larger fold for the big container */
+  border-style: solid;
+  /* The color of the folded flap. White is typical for back of paper */
+  border-color: #fff #fff transparent transparent;
+  border-radius: 0 0 0 5px;
+  box-shadow: 0px 0px 15px 4px rgba(12, 15, 65, 0.2);
+  display: block;
+  width: 0;
+  z-index: 100;
+  /* keep it above the sticky header */
+}
+
+/* If the user switches to dark mode, the folded flap could be darker */
+[data-theme='dark'] .container:before {
+  border-color: #3e3f4c #3e3f4c transparent transparent;
+  box-shadow: 0px 0px 15px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   LAYOUT UTILITIES 
+   ========================================= */
+.border-b {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.border-r {
+  border-right: 1px solid var(--border-color);
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  width: 100%;
+}
+
+.marquee-content {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 35s linear infinite;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+.socials-marquee-item {
+  min-width: 200px;
+  flex-shrink: 0;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mono-text {
+  font-family: var(--font-mono);
+  /* Slightly larger for Handlee since it's handwritten */
+  font-size: 1.05rem;
+}
+
+.wave-text span {
+  display: inline-block;
+  animation: wave 2s ease-in-out infinite;
+}
+
+.wave-text span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.wave-text span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.wave-text span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.wave-text span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.wave-text span:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.wave-text span:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+.wave-text span:nth-child(7) {
+  animation-delay: 0.6s;
+}
+
+.wave-text span:nth-child(8) {
+  animation-delay: 0.7s;
+}
+
+.wave-text span:nth-child(9) {
+  animation-delay: 0.8s;
+}
+
+.wave-text span:nth-child(10) {
+  animation-delay: 0.9s;
+}
+
+@keyframes wave {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0.2rem 0.6rem;
+  background-color: var(--tag-bg);
+  border: 1px dashed var(--border-color);
+  /* Dashed border for notebook feel */
+  border-radius: 8px;
+  /* Slightly less pill, more boxy for handwritten */
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.link-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.link-icon-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+}
+
+.social-item {
+  padding: 1.25rem 0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.social-item:hover {
+  background-color: var(--bg-subtle);
+}
+
+.icon-box {
+  padding: 6px;
+  background-color: var(--bg-subtle);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-title {
+  padding: 1.5rem;
+  border-right: 1px solid var(--border-color);
+}
+
+/* Specific component tweaks */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-inter);
+}
+
+header {
+  /* Add padding to the right so header icons don't hit the folded corner */
+  padding-right: 3rem !important;
+}
+
+@media (max-width: 768px) {
+  .section-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+
+  .section-title {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .border-b-mobile {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .social-item:nth-child(even) {
+    border-right: none;
+  }
+
+  .social-item:nth-child(odd) {
+    border-right: 1px solid var(--border-color);
+  }
+
+  .social-item:last-child {
+    grid-column: span 2;
+    border-right: none;
+  }
+}
