@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Instagram, Sun, Moon, MapPin, Mail, Clock, Link as LinkIcon, ExternalLink, ChevronDown, ChevronUp, Github } from 'lucide-react';
+import { Instagram, Sun, Moon, MapPin, Mail, Clock, Link as LinkIcon, ExternalLink, ChevronDown, ChevronUp, Github, BookOpen } from 'lucide-react';
 import './index.css';
 
 function App() {
