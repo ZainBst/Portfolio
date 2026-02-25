@@ -116,7 +116,7 @@ function App() {
         {/* DETAILS GRID */}
         <div className="details-grid border-b">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem' }} className="border-r border-b-mobile">
-            <div className="icon-box"><span style={{ fontSize: '14px' }}>💼</span></div>
+            <div className="icon-box"><BookOpen size={16} color="var(--text-secondary)" /></div>
             <span className="mono-text" style={{ fontSize: '0.85rem' }}>B.Tech student Computer Science with Artificial intelligence <br /> Adishankara institute of engineering</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '1.25rem' }}>
