@@ -236,7 +236,6 @@ function App() {
           <div style={{ padding: '2rem 1.5rem' }}>
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
               <div className="icon-box" style={{ marginTop: '0.2rem', borderRadius: '50%' }}>
-                <span style={{ fontSize: '14px' }}>🎓</span>
               </div>
               <div style={{ flex: 1 }}>
                 <div
@@ -275,9 +274,8 @@ function App() {
                 onClick={() => setProj1Expanded(!proj1Expanded)}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontSize: '18px' }}>🧑‍🦱</span>
                   <h4 style={{ fontWeight: 600, fontSize: '1rem' }}>Student Behaviour Monitoring System</h4>
-                  <span className="tag" style={{ color: '#047857', backgroundColor: '#ecfdf5', borderColor: '#a7f3d0' }}>AI-Based Classroom Analytics Platform</span>
+                  3, backgroundColor: '#ecfdf5', borderColor: '#a7f3d0' }}>AI-Based Classroom Analytics Platform</span>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button className="link-icon-btn" style={{ width: '28px', height: '28px' }}>
@@ -326,7 +324,6 @@ function App() {
                 onClick={() => setProj2Expanded(!proj2Expanded)}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontSize: '18px' }}>🎉</span>
                   <h4 style={{ fontWeight: 600, fontSize: '1rem' }}>BRAHMA 26 Website</h4>
                   <span className="tag" style={{ color: '#be185d', backgroundColor: '#fdf2f8', borderColor: '#fbcfe8' }}>College Fest Website</span>
                 </div>
@@ -394,7 +391,6 @@ function App() {
             <div className="bg-white" style={{ flex: 1, margin: '0 4px', borderRadius: '50%', cursor: 'pointer', border: noteColor === 'note-white' ? '2px solid var(--text-primary)' : '1px solid var(--border-color)' }} onClick={() => setNoteColor('note-white')}></div>
           </div>
           <button onClick={() => setShowColorPicker(!showColorPicker)} style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--bg-color)', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0px 5px 15px rgba(0,0,0,0.2)', cursor: 'pointer', transition: 'transform 0.2s', border: '1px solid var(--border-color)' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}>
-            <span style={{ fontSize: '18px' }}>🎨</span>
           </button>
         </div>
 
