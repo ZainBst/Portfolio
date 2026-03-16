@@ -275,7 +275,7 @@ function App() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                   <h4 style={{ fontWeight: 600, fontSize: '1rem' }}>Student Behaviour Monitoring System</h4>
-                  3, backgroundColor: '#ecfdf5', borderColor: '#a7f3d0' }}>AI-Based Classroom Analytics Platform</span>
+                  <span className="tag" style={{ color: '#047857', backgroundColor: '#ecfdf5', borderColor: '#a7f3d0' }}>AI-Based Classroom Analytics Platform</span>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button className="link-icon-btn" style={{ width: '28px', height: '28px' }}>
