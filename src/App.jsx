@@ -3,7 +3,7 @@ import { Instagram, Sun, Moon, MapPin, Mail, Clock, Link as LinkIcon, ExternalLi
 import './index.css';
 
 function App() {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState('dark');
   const [time, setTime] = useState(new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' }));
   const [noteColor, setNoteColor] = useState('note-yellow');
   const [showColorPicker, setShowColorPicker] = useState(false);
